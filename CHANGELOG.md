@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- YAML reading indicator fix
+
 ## [2.2.0] - 2026-11-21
 
 ### Added
