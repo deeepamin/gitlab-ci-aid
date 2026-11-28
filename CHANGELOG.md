@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-11-28
+
 ### Fixed
 
 - YAML reading indicator fix
@@ -353,7 +355,8 @@ All the good features (and bugs) offered by plugin stay the same as before.
 - Script Language Injection: Injection of shell language in script blocks for .sh autocompletes, suggestions and shortcuts
 - Schema Support: Auto detection of GitLab CI YAML and auto schema configuration, with descriptions, errors and suggestions for GitLab known keywords
 
-[Unreleased]: https://github.com/deeepamin/gitlab-ci-aid/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/deeepamin/gitlab-ci-aid/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/deeepamin/gitlab-ci-aid/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/deeepamin/gitlab-ci-aid/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/deeepamin/gitlab-ci-aid/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/deeepamin/gitlab-ci-aid/compare/v1.15.1...v2.0.0
