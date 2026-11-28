@@ -67,7 +67,12 @@ public class CIAidYamlDataProvider {
     }
     try {
       var activeIndicator = indicator;
-      ProgressManager.getInstance().runProcess(() -> readGitlabCIYamlData(file, userMarked, activeIndicator), activeIndicator);
+      var progressManager = ProgressManager.getInstance();
+      if (progressManager.getProgressIndicator() == activeIndicator) {
+        readGitlabCIYamlData(file, userMarked, activeIndicator);
+      } else {
+        progressManager.runProcess(() -> readGitlabCIYamlData(file, userMarked, activeIndicator), activeIndicator);
+      }
     } catch (ProcessCanceledException e) {
       if (!indicator.isCanceled()) {
         throw e;
