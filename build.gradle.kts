@@ -34,7 +34,7 @@ dependencies {
     testImplementation(libs.junit)
     implementation(libs.jackson.databind)
     testImplementation("org.opentest4j:opentest4j:1.3.0")
-    testImplementation("org.mockito:mockito-core:5.24.0")
+    testImplementation("org.mockito:mockito-core:5.25.0")
 
     // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {
