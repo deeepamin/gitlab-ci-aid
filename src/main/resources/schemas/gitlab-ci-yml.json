@@ -393,7 +393,7 @@
             },
             "lsif": {
               "$ref": "#/definitions/string_file_list",
-              "description": "Path to file or list of files containing code intelligence (Language Server Index Format)."
+              "description": "Deprecated in 19.7: Path to file or list of files containing code intelligence (Language Server Index Format)."
             },
             "sast": {
               "$ref": "#/definitions/string_file_list",
@@ -2145,14 +2145,24 @@
     },
     "cache": {
       "markdownDescription": "Use `cache` to specify a list of files and directories to cache between jobs. You can only use paths that are in the local working copy. [Learn More](https://docs.gitlab.com/ci/yaml/#cache)",
-      "oneOf": [
+      "anyOf": [
         {
           "$ref": "#/definitions/cache_item"
         },
         {
+          "$ref": "#/definitions/!reference"
+        },
+        {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/cache_item"
+            "anyOf": [
+              {
+                "$ref": "#/definitions/cache_item"
+              },
+              {
+                "$ref": "#/definitions/!reference"
+              }
+            ]
           }
         }
       ]
@@ -2786,8 +2796,7 @@
                 "url": {
                   "type": "string",
                   "description": "When set, this will expose buttons in various places for the current environment in GitLab, that will take you to the defined URL.",
-                  "format": "uri",
-                  "pattern": "^(https?://.+|\\$[A-Za-z]+)"
+                  "pattern": "^(https?://.+|\\$(\\{[A-Za-z_][A-Za-z0-9_]*\\}|[A-Za-z_][A-Za-z0-9_]*)([^A-Za-z0-9_}\\s]\\S*)?)$"
                 },
                 "on_stop": {
                   "type": "string",
