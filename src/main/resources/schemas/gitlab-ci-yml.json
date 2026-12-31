@@ -2008,6 +2008,9 @@
               "optional": {
                 "type": "boolean",
                 "description": "Whether the job needs to be present in the pipeline to run ahead of the current job."
+              },
+              "parallel": {
+                "$ref": "#/definitions/parallel_matrix"
               }
             },
             "required": [
